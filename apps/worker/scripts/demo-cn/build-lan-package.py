@@ -22,6 +22,7 @@ def main() -> None:
     parser.add_argument("--ember", required=True, type=Path)
     parser.add_argument("--ca", required=True, type=Path)
     parser.add_argument("--onboarding", required=True, type=Path)
+    parser.add_argument("--upgrade-prompt", type=Path)
     parser.add_argument("--reporting-prompt", type=Path)
     parser.add_argument("--connectivity-prompt", type=Path)
     parser.add_argument("--output", required=True, type=Path)
@@ -53,6 +54,8 @@ def main() -> None:
     if args.reporting_prompt:
         files["PULSE-PROMPT.txt"] = files["PROMPT.txt"]
         files["PROMPT.txt"] = args.reporting_prompt
+    if args.upgrade_prompt:
+        files["升级提示词.txt"] = args.upgrade_prompt
     if args.connectivity_prompt:
         files["空数据验连提示词.txt"] = args.connectivity_prompt
     if args.platform == "windows":

@@ -58,7 +58,7 @@ async function load() {
     el("start-login").hidden = signedIn;
     el("client-download").classList.toggle("primary", signedIn);
     el("next-step").textContent = signedIn
-      ? "下载并解压接入包，用 Codex 打开解压目录，再粘贴下方提示词。"
+      ? "下载并解压接入包，在 Codex 中使用下方的首次接入或升级提示词。"
       : "先登录团队 Ember，再下载接入包。";
     const access = el("workspace-access");
     access.href = info.member ? "/" : "/session/new";
@@ -78,31 +78,36 @@ async function load() {
   }
 }
 
-async function loadPrompt() {
-  const prompt = el("prompt");
+async function loadPrompt(card) {
+  const prompt = card.querySelector("textarea"), preview = card.querySelector(".prompt-preview");
+  const details = card.querySelector("details"), summary = card.querySelector("summary");
+  const copy = card.querySelector("[data-copy]"), status = card.querySelector('[role="status"]');
+  const link = card.querySelector("a");
   try {
-    const response = await fetch("/onboarding/prompt.txt", {cache:"no-store"});
+    const response = await fetch(link.href, {cache:"no-store"});
     if (!response.ok) throw new Error();
     prompt.value = await response.text();
-    el("prompt-preview").textContent = prompt.value.split("\n", 1)[0];
-    el("prompt-details").hidden = false;
-    el("copy-prompt").disabled = false;
+    preview.textContent = prompt.value.split("\n", 1)[0];
+    details.hidden = false;
+    copy.disabled = false;
   } catch {
-    el("prompt-preview").textContent = "暂时无法加载提示词，请刷新页面或打开纯文本。";
+    preview.textContent = "暂时无法加载提示词，请刷新页面或打开纯文本。";
   }
-}
-
-async function copyPrompt() {
-  const prompt = el("prompt"), status = el("copy-status");
-  try {
-    await navigator.clipboard.writeText(prompt.value);
-    status.textContent = "已复制";
-  } catch {
-    el("prompt-details").open = true;
-    prompt.focus();
-    prompt.select();
-    status.textContent = "已选中全文，请按 Ctrl+C 或 ⌘C 复制。";
-  }
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.value);
+      status.textContent = "已复制";
+    } catch {
+      details.open = true;
+      prompt.focus();
+      prompt.select();
+      status.textContent = "已选中全文，请按 Ctrl+C 或 ⌘C 复制。";
+    }
+  });
+  details.addEventListener("toggle", () => {
+    summary.textContent = details.open ? "收起完整提示词" : "查看完整提示词";
+    preview.hidden = details.open;
+  });
 }
 
 async function copyText(text, status, label) {
@@ -122,12 +127,6 @@ el("refresh").addEventListener("click", load);
 el("workspace-access").addEventListener("click", recheckOnReturn);
 el("start-login").addEventListener("click", recheckOnReturn);
 el("confirm").addEventListener("click", () => readReceipt("POST"));
-el("copy-prompt").addEventListener("click", copyPrompt);
-el("prompt-details").addEventListener("toggle", event => {
-  const expanded = event.currentTarget.open;
-  el("prompt-toggle").textContent = expanded ? "收起完整提示词" : "查看完整提示词";
-  el("prompt-preview").hidden = expanded;
-});
 el("copy-receipt").addEventListener("click", () => {
   const link = new URL("/onboarding", location.origin);
   link.search = new URLSearchParams({room, revision});
@@ -138,4 +137,4 @@ el("copy-diagnostics").addEventListener("click", () => {
   void copyText(text, el("diagnostics-status"), "手动复制诊断信息");
 });
 void load();
-void loadPrompt();
+for (const card of document.querySelectorAll("[data-prompt]")) void loadPrompt(card);

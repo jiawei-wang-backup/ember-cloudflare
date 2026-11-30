@@ -21,9 +21,9 @@
 
 ## 中文局域网接入
 
-[团队接入页](https://192.168.16.70:5443/onboarding) · [通用 ZIP](docs/lan-client/project-pulse-report-3.6.0-lan-r33.zip) · [接入提示词](docs/lan-client/ember-lan-onboarding-r33.txt)
+[团队接入页](https://192.168.16.70:5443/onboarding) · [通用 ZIP](docs/lan-client/project-pulse-report-3.6.0-lan-r34.zip) · [首次接入提示词](docs/lan-client/ember-lan-onboarding-r34.txt) · [升级提示词](docs/lan-client/ember-lan-upgrade-r34.txt)
 
-通用 ZIP 支持 Windows、macOS 和 Linux。SHA-256 `4a6ac6732785f4e0d4bfc4a955fb2997dda78cb1e4dd15566e9885843d132c1a`
+通用 ZIP 支持 Windows、macOS 和 Linux。SHA-256 `4481530bb3b8bba37fedfe501ec34041b22115ddf3b5be438be5e8bc665c45b3`
 
 用 Codex 打开解压目录，复制下方提示词。只检查连通性时，使用 ZIP 内的《空数据验连提示词.txt》。公司仓库授权要求见 [Project Pulse 客户端接入](docs/project-pulse-client-onboarding.md)。
 
@@ -31,18 +31,19 @@
 <summary>接入提示词</summary>
 
 ```text
-请帮我接入团队 Ember。通用 r33 ZIP 从 https://192.168.16.70:5443/onboarding 下载。我会用 Codex 打开解压目录，请先确认当前操作系统和目录，自动选择启动入口。Windows 用 CMD 运行 ember-setup.cmd，macOS 和 Linux 运行 sh ember-setup.sh。入口会运行预检。后续 Python 命令按本机可用入口执行，Windows 可用 py -3，macOS 和 Linux 用 python3。如果发现我在旧接入目录，先保留原授权、项目选择、游标和待发批次，再更新脚本。
+请帮我首次接入团队 Ember。打开 https://192.168.16.70:5443/onboarding 下载通用 r34 ZIP，解压后在 Codex 打开该目录。已接入过的设备请用同页的「已有客户端升级提示词」。
 
-1. 核对团队。运行 python pulse-onboard.py preflight。输出必须确认团队工作区。使用本人账号在团队 HTTPS 页面登录并运行 python ember-connect.py connect --project-channels 完成授权。若已有授权，运行 python pulse-onboard.py preflight --member "本人在 Ember 的显示名" 核对身份和权限。遇到证书、工作区或账号不匹配，在上报前停下并回报。
-2. 确认项目。只读列出本机候选仓库、中文名和可用的主会话数，等我明确选择后按 project-selection.md 保存项目范围。已接入的设备保留原授权、项目选择、频道绑定和 .pulse-pending。运行 python pulse-onboard.py bind-channels，按完整仓库名复用现有频道，只有服务端确认没有匹配才创建私有频道。遇到冲突或权限不足就报告。
-3. 试报。按包内 PROMPT.txt 先写可用情况、最近交付、当前卡点和下一步，保留已有未过时记录，证据放后面。把摘要给本人确认，再运行 prepare-ember，在工作目录为每个已选项目写入摘要或明确标记无新进展后运行 cycle --work-dir "<work_dir>"。只验收 Ember 时加 --ember-only。检查回执是否已在 Ember 总览读回。将 verify_url 发给另一位有该频道权限的成员，请对方核对总览并确认。再次运行 preflight，确认该项目显示 peer_confirmed。Pulse 的会话和 Token 单独同步及核验，Pulse 不可用时继续更新 Ember。
-4. 长期运行。前面核验通过后，用 python pulse-onboard.py start-listener 启动本机代答，仅监听本人当前绑定的项目。升级到 r33 时，在原接入目录保留授权、项目绑定和待发批次，先停止该目录的旧监听，再启动 r33 监听。请另一位成员在已绑定频道用 @ 验证实际回复。保留原来的 30 分钟频率和固定 Codex 会话，让同一个任务按包内 PROMPT.txt 整理摘要，再调用 pulse-onboard.py cycle。保留历史会话、包目录和待发批次。每轮上报会检查监听进程，退出时会自动恢复。至少核对一次实际自动触发的 last-cycle.json，里面的 ember_projects 应逐项覆盖所有已选 Ember 项目，并记录监听结果。
+1. 核对工作区和本人账号。Windows 用 CMD 执行 ember-setup.cmd，macOS 和 Linux 执行 sh ember-setup.sh。用可用的 Python 3 运行后续命令。先在团队 Ember 网页登录本人账号，确认显示名。运行 python pulse-onboard.py preflight --member "本人在 Ember 的显示名"。缺授权时运行 python ember-connect.py connect --project-channels，在授权页核对是本人再允许，之后必须用同一个 --member 重跑预检。同一个系统用户的多个接入目录会共享 Ember 授权。账号、工作区或证书不匹配时，先处理再上报。
 
-回报工作区和账号、各项目频道、试报读回和同事确认、实际 @ 结果、定时任务绑定会话，以及采用 Pulse 时的单独回执。预检尚待登录或等待同事确认时如实标注。不要在对话中提交凭据。
+2. 确认项目。列出候选仓库，等我确认后按 project-selection.md 保存范围。运行 python pulse-onboard.py bind-channels，按完整仓库名复用已有频道，只有服务端确认没有匹配才创建私有频道。遇到冲突或权限不足就报告具体项目。
 
-中途失败时，把原命令、失败字段和错误交给 Codex 诊断。先修可安全处理的问题，再重试原命令。文件缺失或校验失败，从同一团队接入页重新解压通用 ZIP，保留当前目录的私有授权与续传状态。账号或工作区不匹配，回到本人浏览器授权并重跑预检。网络超时或暂时不可用，沿用原 work_dir、回执和游标重试；持续失败就报告具体阻塞。Pulse 失败时继续做 Ember。不要关闭 TLS 校验、重置游标、删除待发批次或另建重复频道。
+3. 试报。按照包内 PROMPT.txt，为所有启用 Ember 上报的已选项目准备本轮记录。没有 Ember 快照的项目先提交首份摘要，写明可用情况、最近交付、当前卡点和下一步。已有快照且本轮实际核对无新事实，才填 {"repository":"owner/repo","no_change":true}。把摘要给本人确认。运行 python pulse-onboard.py prepare-ember，在返回的工作目录把 ember-projects.json.tmp 写完再原子改名为 ember-projects.json。执行 python pulse-onboard.py cycle --member "本人在 Ember 的显示名" --work-dir "<本轮工作目录>"。只上报 Ember 时加 --ember-only，Pulse 会话和 Token 单独核验。检查 Ember 总览读回和回执，把 verify_url 交给有权限的另一位成员确认，再用同一个 --member 预检查 peer_confirmed。
 
-预检和定时命令退出 0 表示本轮已完成，退出 2 表示等待授权、待核验或部分失败，退出 1 表示命令无法继续。接入预检退出 2 时按 next 和 incomplete 继续。定时回执在 .pulse-pending/last-cycle.json。如有 missing_draft，核对漏掉的项目后用 prepare-ember 建一个新工作目录。已经发布的项目填 no_change，仍在待发队列里的项目沿用原批次重试。损坏批次留在原工作目录，文件名包含 invalid，请核对再修复。
+4. 开启长期运行。运行 python pulse-onboard.py start-listener --member "本人在 Ember 的显示名"，请同事在已绑定频道实际 @ 我，确认在原线程只回一次。用一个 30 分钟任务和同一条固定 Codex 会话执行包内 PROMPT.txt。每轮都传本轮 --work-dir，包括所有项目核对无变化时。每轮都会检查监听，退出时自动恢复。进程仍在且心跳超过 120 秒时，先确认 Ember 推送可用并复查旧进程，再等旧进程释放监听锁，启动一个新进程并核对新心跳。推送不可用时保留旧进程，下一轮再查。
+
+5. 核对第一轮实际自动运行。查看 .pulse-pending/last-cycle.json，确认 ember_projects 覆盖所有已选 Ember 项目，并核对 ember_member_listener 和 incomplete。同时回报账号、频道、试报读回、同事确认及实际 @ 结果。
+
+预检或上报退出 2 时查看 next 或 incomplete。缺草稿先核对项目并补写，已有待发批次遇到网络或授权问题，修复后沿用原工作目录重试。保留原授权、项目选择、频道绑定、游标和待发批次。不要关闭 TLS 校验，也不要把凭据贴到对话中。
 ```
 
 </details>

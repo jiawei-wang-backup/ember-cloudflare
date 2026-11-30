@@ -56,7 +56,7 @@ const headersOf = (req: http.IncomingMessage) => {
 };
 mkdirSync(state, { recursive: true });
 const reporting = lan && openReporting(state);
-const clientRelease = "r33";
+const clientRelease = "r34";
 const onboardingIdFile = path.join(state, "onboarding-id");
 if (tlsProxyKey && !existsSync(onboardingIdFile)) {
   try {writeFileSync(onboardingIdFile, randomUUID().replaceAll("-", ""), {flag:"wx", mode:0o600});}
@@ -74,6 +74,7 @@ const onboardingAssets = new Map([
   ...["windows", "macos", "linux"].map(platform => [`/onboarding/${platform}.zip`, clientZip] as const),
   ["/onboarding/ember-icon.png", {file:path.join(root, "apps/web/public/logos/app-icon-48.png"), type:"image/png"}],
   ["/onboarding/prompt.txt", {file:path.join(root, "docs/lan-client", `ember-lan-onboarding-${clientRelease}.txt`), type:"text/plain; charset=utf-8"}],
+  ["/onboarding/upgrade-prompt.txt", {file:path.join(root, "docs/lan-client", `ember-lan-upgrade-${clientRelease}.txt`), type:"text/plain; charset=utf-8"}],
   ["/onboarding/page.js", {file:path.join(import.meta.dirname, "onboarding.js"), type:"text/javascript; charset=utf-8"}],
 ]);
 const assetRoot = path.join(state, "web-dist");

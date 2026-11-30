@@ -1,0 +1,11 @@
+请帮我把已接入的 Ember 客户端升级到 r34。打开 https://192.168.16.70:5443/onboarding 下载通用 ZIP。找到原接入目录、正在运行的监听和已有的上报任务，保留原账号、项目范围和频道绑定。
+
+1. 校验新版 ZIP 并备份原脚本。等正在上报的任务完成后，停止原接入目录的旧监听，把新版包里的程序、清单和提示词更新到原目录。保留本机 OAuth、.pulse-project-selection.json、频道绑定、游标和 .pulse-pending。保留原有项目群、任务与 Codex 会话。
+
+2. 先核对本人账号，再启动监听。在团队 Ember 网页确认本人显示名，执行 python pulse-onboard.py preflight --member "本人在 Ember 的显示名"。同一系统用户下各接入目录共享本机授权。若账号不符或授权失效，运行 python ember-connect.py connect --project-channels，在授权页确认是本人，再用原 --member 重跑预检。确认原频道绑定后，执行 python pulse-onboard.py start-listener --member "本人在 Ember 的显示名"。Windows 可用 py -3，macOS 和 Linux 可用 python3。
+
+3. 更新原 30 分钟任务。已有任务就更新原任务并沿用固定 Codex 会话。只有从未配置过任务时才创建一个。让任务按新版 PROMPT.txt 逐项核对已选项目，运行 python pulse-onboard.py cycle --member "本人在 Ember 的显示名" --work-dir "<本轮工作目录>"。原任务只上报 Ember 时继续加 --ember-only。每轮都准备并传入本轮工作目录，已有快照且实际核对无变化的项目写 no_change，没有快照的项目先写首份摘要。旧批次待重试时保留原目录，让 cycle 续传。
+
+4. 验收监听和自动上报。确认只有一个监听进程且心跳正常，再请同事在已绑定频道实际 @ 我，确认在原线程只回一次。等任务实际自动触发一轮，核对 .pulse-pending/last-cycle.json 的 ember_member_listener、ember_projects 和 incomplete。监听退出时会在该轮自动拉起。进程仍在但心跳超过 120 秒时，会先探测 Ember 推送，再复查心跳和进程身份，等待旧进程释放锁后只启动一个，收到新心跳才记为「监听已重启」。推送不可用时保留旧进程并在下一轮再查。
+
+回报版本、本人账号、原频道是否保留、是否只有一个 30 分钟任务、监听心跳、实际 @ 回复和首轮自动上报结果。授权失败、缺草稿或未完成项应如实列出。不要重置游标、删除待发批次、关闭 TLS 校验或把凭据贴进对话。

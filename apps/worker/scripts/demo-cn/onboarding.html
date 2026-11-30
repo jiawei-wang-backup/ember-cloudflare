@@ -102,7 +102,8 @@
   }
   .identity-card .button { min-height: 2rem; padding: .15rem .4rem; border-color: transparent; color: var(--muted-foreground); font-size: .8rem; }
   .local-next, .diagnostics { margin-top: .55rem; color: var(--muted-foreground); font-size: .83rem; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .48fr); gap: 1rem; margin-top: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .steps-card { grid-column: 1 / -1; }
   .card { min-width: 0; padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid var(--border); border-radius: 1.2rem; background: var(--background); }
   .card-heading { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; }
   .prompt-note { margin: .45rem 0 .9rem; font-size: .92rem; }
@@ -186,23 +187,39 @@
     <div class="row"><a class="button" id="overview" target="_blank" rel="noopener" hidden>打开项目总览 ↗</a><button class="button" id="copy-receipt" type="button" hidden>复制核验链接</button><button class="button primary" id="confirm" type="button" hidden>我已在总览看到这次更新</button><span id="receipt-copy-status" class="muted" role="status"></span></div>
   </section>
   <div class="grid">
-    <section class="card" aria-labelledby="prompt-title">
+    <section class="card" aria-labelledby="prompt-title" data-prompt>
       <div class="card-heading">
-        <h2 id="prompt-title">接入提示词</h2>
-        <button class="button" id="copy-prompt" type="button" disabled>复制提示词</button>
+        <h2 id="prompt-title">首次接入提示词</h2>
+        <button class="button" data-copy type="button" disabled>复制接入提示词</button>
       </div>
-      <p class="prompt-note muted">整段粘贴到 Codex，可用同一份提示词处理预检失败和重试。</p>
-      <p class="prompt-preview" id="prompt-preview">正在加载接入提示词…</p>
-      <details class="prompt-details" id="prompt-details" hidden>
-        <summary id="prompt-toggle">查看完整提示词</summary>
-        <textarea id="prompt" aria-label="完整接入提示词" readonly spellcheck="false"></textarea>
+      <p class="prompt-note muted">第一次接入时使用。把全文粘贴到 Codex，核对账号、绑定项目并试报。</p>
+      <p class="prompt-preview">正在加载接入提示词…</p>
+      <details class="prompt-details" hidden>
+        <summary>查看完整提示词</summary>
+        <textarea aria-label="完整接入提示词" readonly spellcheck="false"></textarea>
       </details>
       <div class="row prompt-footer">
         <a class="muted" href="/onboarding/prompt.txt" target="_blank" rel="noopener">打开纯文本 ↗</a>
-        <span class="muted" id="copy-status" role="status"></span>
+        <span class="muted" role="status"></span>
       </div>
     </section>
-    <section class="card" aria-labelledby="steps-title">
+    <section class="card" aria-labelledby="upgrade-title" data-prompt>
+      <div class="card-heading">
+        <h2 id="upgrade-title">已有客户端升级提示词</h2>
+        <button class="button" data-copy type="button" disabled>复制升级提示词</button>
+      </div>
+      <p class="prompt-note muted">用过旧版 ZIP 的成员在这里升级，保留原项目和已有任务。</p>
+      <p class="prompt-preview">正在加载升级提示词…</p>
+      <details class="prompt-details" hidden>
+        <summary>查看完整提示词</summary>
+        <textarea aria-label="完整升级提示词" readonly spellcheck="false"></textarea>
+      </details>
+      <div class="row prompt-footer">
+        <a class="muted" href="/onboarding/upgrade-prompt.txt" target="_blank" rel="noopener">打开升级纯文本 ↗</a>
+        <span class="muted" role="status"></span>
+      </div>
+    </section>
+    <section class="card steps-card" aria-labelledby="steps-title">
       <h2 id="steps-title">接入步骤</h2>
       <ol>
         <li><strong>核对账号</strong><p>用本人账号登录团队 Ember，通过本机预检。</p></li>
