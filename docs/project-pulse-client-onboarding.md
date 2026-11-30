@@ -1,6 +1,6 @@
 # Project Pulse 客户端接入
 
-成员统一从 [团队 Ember 接入页](https://192.168.16.70:5443/onboarding) 下载通用 ZIP，再把页面上的接入提示词复制到 Codex。Windows、macOS 和 Linux 使用同一个包，由 Codex 按本机系统选择启动脚本。客户端在成员本机采集、续传和监听。
+成员统一从 [GitHub README](https://github.com/jiawei-wang-backup/ember-cloudflare) 的「中文局域网接入」下载最新版通用 ZIP。新成员复制首次接入提示词，已有客户端的成员复制升级提示词。Windows、macOS 和 Linux 使用同一个包，由 Codex 按本机系统选择启动脚本。客户端在成员本机采集、续传和监听。
 
 - 空数据验收只检查依赖、连通性、本人登录、只读 OAuth 和频道访问。
 - 首次正式接入先确认项目范围。客户端查询 Ember 频道并按完整的仓库名复用已有绑定，确认没有绑定才创建私有频道。已选项目可直接试报，再分别核对设备身份、看板、频道发布和实际 @ 回复。

@@ -1,0 +1,13 @@
+请帮我首次接入团队 Ember。打开 https://github.com/jiawei-wang-backup/ember-cloudflare 的 README，在「中文局域网接入」下载标为最新版的通用 ZIP，解压后在 Codex 打开该目录。已接入过的设备请用 README 的「已有客户端升级提示词」。
+
+1. 核对工作区和本人账号。Windows 用 CMD 执行 ember-setup.cmd，macOS 和 Linux 执行 sh ember-setup.sh。用可用的 Python 3 运行后续命令。运行 python pulse-onboard.py links，从输出的 onboarding 链接打开团队 Ember，登录本人账号并确认显示名。运行 python pulse-onboard.py preflight --member "本人在 Ember 的显示名"。缺授权时运行 python ember-connect.py connect --project-channels，在授权页核对是本人再允许，之后必须用同一个 --member 重跑预检。同一个系统用户的多个接入目录会共享 Ember 授权。账号、工作区或证书不匹配时，先处理再上报。
+
+2. 确认项目。列出候选仓库，等我确认后按 project-selection.md 保存范围。运行 python pulse-onboard.py bind-channels，按完整仓库名复用已有频道，只有服务端确认没有匹配才创建私有频道。遇到冲突或权限不足就报告具体项目。
+
+3. 试报。按照包内 PROMPT.txt，为所有启用 Ember 上报的已选项目准备本轮记录。没有 Ember 快照的项目先提交首份摘要，写明可用情况、最近交付、当前卡点和下一步。已有快照且本轮实际核对无新事实，才填 {"repository":"owner/repo","no_change":true}。把摘要给本人确认。运行 python pulse-onboard.py prepare-ember，在返回的工作目录把 ember-projects.json.tmp 写完再原子改名为 ember-projects.json。执行 python pulse-onboard.py cycle --member "本人在 Ember 的显示名" --work-dir "<本轮工作目录>"。只上报 Ember 时加 --ember-only，Pulse 会话和 Token 单独核验。检查 Ember 总览读回和回执，把 verify_url 交给有权限的另一位成员确认，再用同一个 --member 预检查 peer_confirmed。
+
+4. 开启长期运行。运行 python pulse-onboard.py start-listener --member "本人在 Ember 的显示名"，请同事在已绑定频道实际 @ 我，确认在原线程只回一次。用一个 30 分钟任务和同一条固定 Codex 会话执行包内 PROMPT.txt。每轮都传本轮 --work-dir，包括所有项目核对无变化时。每轮都会检查监听，退出时自动恢复。进程仍在且心跳超过 120 秒时，先确认 Ember 推送可用并复查旧进程，再等旧进程释放监听锁，启动一个新进程并核对新心跳。推送不可用时保留旧进程，下一轮再查。
+
+5. 核对第一轮实际自动运行。查看 .pulse-pending/last-cycle.json，确认 ember_projects 覆盖所有已选 Ember 项目，并核对 ember_member_listener 和 incomplete。同时回报账号、频道、试报读回、同事确认及实际 @ 结果。
+
+预检或上报退出 2 时查看 next 或 incomplete。缺草稿先核对项目并补写，已有待发批次遇到网络或授权问题，修复后沿用原工作目录重试。保留原授权、项目选择、频道绑定、游标和待发批次。不要关闭 TLS 校验，也不要把凭据贴到对话中。

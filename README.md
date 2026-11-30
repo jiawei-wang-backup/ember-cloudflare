@@ -21,19 +21,19 @@
 
 ## 中文局域网接入
 
-[团队接入页](https://192.168.16.70:5443/onboarding) · [通用 ZIP](docs/lan-client/project-pulse-report-3.6.0-lan-r34.zip) · [首次接入提示词](docs/lan-client/ember-lan-onboarding-r34.txt) · [升级提示词](docs/lan-client/ember-lan-upgrade-r34.txt)
+**最新版 r35** · [下载通用 ZIP](https://raw.githubusercontent.com/jiawei-wang-backup/ember-cloudflare/refs/heads/integration/beta7-cn/docs/lan-client/project-pulse-report-3.6.0-lan-r35.zip) · Windows、macOS 和 Linux
 
-通用 ZIP 支持 Windows、macOS 和 Linux。SHA-256 `4481530bb3b8bba37fedfe501ec34041b22115ddf3b5be438be5e8bc665c45b3`
+ZIP 的 SHA-256 为 `cd5791692fc1fc80d87e91303a2b8603d3deb318ccc5dd4dff8def77622b4943`。
 
-用 Codex 打开解压目录，复制下方提示词。只检查连通性时，使用 ZIP 内的《空数据验连提示词.txt》。公司仓库授权要求见 [Project Pulse 客户端接入](docs/project-pulse-client-onboarding.md)。
+解压后用 Codex 打开目录。新成员复制首次接入提示词，已有客户端的成员复制升级提示词。只检查连通性时，使用[空数据验连提示词](docs/lan-client/ember-lan-connectivity-r35.txt)。连接团队 Ember 时，需要能访问公司网络。
 
-<details open>
-<summary>接入提示词</summary>
+<details>
+<summary>首次接入提示词</summary>
 
 ```text
-请帮我首次接入团队 Ember。打开 https://192.168.16.70:5443/onboarding 下载通用 r34 ZIP，解压后在 Codex 打开该目录。已接入过的设备请用同页的「已有客户端升级提示词」。
+请帮我首次接入团队 Ember。打开 https://github.com/jiawei-wang-backup/ember-cloudflare 的 README，在「中文局域网接入」下载标为最新版的通用 ZIP，解压后在 Codex 打开该目录。已接入过的设备请用 README 的「已有客户端升级提示词」。
 
-1. 核对工作区和本人账号。Windows 用 CMD 执行 ember-setup.cmd，macOS 和 Linux 执行 sh ember-setup.sh。用可用的 Python 3 运行后续命令。先在团队 Ember 网页登录本人账号，确认显示名。运行 python pulse-onboard.py preflight --member "本人在 Ember 的显示名"。缺授权时运行 python ember-connect.py connect --project-channels，在授权页核对是本人再允许，之后必须用同一个 --member 重跑预检。同一个系统用户的多个接入目录会共享 Ember 授权。账号、工作区或证书不匹配时，先处理再上报。
+1. 核对工作区和本人账号。Windows 用 CMD 执行 ember-setup.cmd，macOS 和 Linux 执行 sh ember-setup.sh。用可用的 Python 3 运行后续命令。运行 python pulse-onboard.py links，从输出的 onboarding 链接打开团队 Ember，登录本人账号并确认显示名。运行 python pulse-onboard.py preflight --member "本人在 Ember 的显示名"。缺授权时运行 python ember-connect.py connect --project-channels，在授权页核对是本人再允许，之后必须用同一个 --member 重跑预检。同一个系统用户的多个接入目录会共享 Ember 授权。账号、工作区或证书不匹配时，先处理再上报。
 
 2. 确认项目。列出候选仓库，等我确认后按 project-selection.md 保存范围。运行 python pulse-onboard.py bind-channels，按完整仓库名复用已有频道，只有服务端确认没有匹配才创建私有频道。遇到冲突或权限不足就报告具体项目。
 
@@ -44,6 +44,25 @@
 5. 核对第一轮实际自动运行。查看 .pulse-pending/last-cycle.json，确认 ember_projects 覆盖所有已选 Ember 项目，并核对 ember_member_listener 和 incomplete。同时回报账号、频道、试报读回、同事确认及实际 @ 结果。
 
 预检或上报退出 2 时查看 next 或 incomplete。缺草稿先核对项目并补写，已有待发批次遇到网络或授权问题，修复后沿用原工作目录重试。保留原授权、项目选择、频道绑定、游标和待发批次。不要关闭 TLS 校验，也不要把凭据贴到对话中。
+```
+
+</details>
+
+<details>
+<summary>已有客户端升级提示词</summary>
+
+```text
+请帮我把已接入的 Ember 客户端升级到最新版。打开 https://github.com/jiawei-wang-backup/ember-cloudflare 的 README，在「中文局域网接入」下载标为最新版的通用 ZIP。找到原接入目录、正在运行的监听和已有的上报任务，保留原账号、项目范围和频道绑定。
+
+1. 校验新版 ZIP 并备份原脚本。等正在上报的任务完成后，停止原接入目录的旧监听，把新版包里的程序、清单和提示词更新到原目录。保留本机 OAuth、.pulse-project-selection.json、频道绑定、游标和 .pulse-pending。保留原有项目群、任务与 Codex 会话。
+
+2. 先核对本人账号，再启动监听。运行 python pulse-onboard.py links，从输出的 onboarding 链接打开团队 Ember，确认本人显示名，执行 python pulse-onboard.py preflight --member "本人在 Ember 的显示名"。同一系统用户下各接入目录共享本机授权。若账号不符或授权失效，运行 python ember-connect.py connect --project-channels，在授权页确认是本人，再用原 --member 重跑预检。确认原频道绑定后，执行 python pulse-onboard.py start-listener --member "本人在 Ember 的显示名"。Windows 可用 py -3，macOS 和 Linux 可用 python3。
+
+3. 更新原 30 分钟任务。已有任务就更新原任务并沿用固定 Codex 会话。只有从未配置过任务时才创建一个。让任务按新版 PROMPT.txt 逐项核对已选项目，运行 python pulse-onboard.py cycle --member "本人在 Ember 的显示名" --work-dir "<本轮工作目录>"。原任务只上报 Ember 时继续加 --ember-only。每轮都准备并传入本轮工作目录，已有快照且实际核对无变化的项目写 no_change，没有快照的项目先写首份摘要。旧批次待重试时保留原目录，让 cycle 续传。
+
+4. 验收监听和自动上报。确认只有一个监听进程且心跳正常，再请同事在已绑定频道实际 @ 我，确认在原线程只回一次。等任务实际自动触发一轮，核对 .pulse-pending/last-cycle.json 的 ember_member_listener、ember_projects 和 incomplete。监听退出时会在该轮自动拉起。进程仍在但心跳超过 120 秒时，会先探测 Ember 推送，再复查心跳和进程身份，等待旧进程释放锁后只启动一个，收到新心跳才记为「监听已重启」。推送不可用时保留旧进程并在下一轮再查。
+
+回报版本、本人账号、原频道是否保留、是否只有一个 30 分钟任务、监听心跳、实际 @ 回复和首轮自动上报结果。授权失败、缺草稿或未完成项应如实列出。不要重置游标、删除待发批次、关闭 TLS 校验或把凭据贴进对话。
 ```
 
 </details>
